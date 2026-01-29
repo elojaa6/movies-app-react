@@ -1,24 +1,26 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import React from 'react'
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import {QueryClient, QueryClientProvider} from '@tanstack/react-query'
 
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+import "../global.css"
+import { Stack } from 'expo-router'
 
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
+const queryClient = new QueryClient()
+
+const RootLayout = () => {
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
-  );
+    <GestureHandlerRootView>
+      <QueryClientProvider client={queryClient}>
+        <Stack
+          screenOptions={{
+            headerShown: false,
+          }}
+        />
+      </QueryClientProvider>
+    </GestureHandlerRootView>
+  )
 }
+
+export default RootLayout
